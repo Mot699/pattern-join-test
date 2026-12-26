@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check a paper pattern join</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1e302e;background:#f3f2ea;font:17px/1.5 system-ui,sans-serif}
+main{max-width:670px;margin:3em auto;padding:0 20px}h1{font: bold clamp(34px,7vw,56px)/1.06 Georgia,serif;margin:12px 0}
+small{letter-spacing:.12em;color:#146351;font-weight:bold}button{border:0;background:#14584d;color:white;font:inherit;padding:11px 24px;border-radius:6px;cursor:pointer}
+a{color:#14584d}li{margin:.55em 0}ol{padding-left:24px}
+figure{max-width:670px;margin:1em auto;background:white;padding:1em}
+svg{display:block;width:100%;height:auto}
+@page {margin:0}
+@media print{
+ body{background:white}main{display:none}figure{margin:0 auto;padding:0;width:180mm;break-inside:avoid}figure+figure{break-before:page}
+ svg{width:180mm;height:250mm}
+}
+</style>
+<main>
+<small>PATTERN WORKSHOP &nbsp; / &nbsp; 01</small>
+<h1>Check a paper pattern join</h1>
+<p>Two sheets, a ruler and a window are enough to tell a print scale problem from a slipped join. Try this before printing a whole pattern.</p>
+<button type="button" onclick="window.print()">Print two test sheets</button>
+<ol>
+<li>Use A4 or US Letter, portrait, single-sided, one page per sheet. Set 100% scale, no margins and no headers or footers. Disable fit or shrink.</li>
+<li>Measure each square from line centre to line centre in both directions. Expect 100 mm. Check print settings first if a side is off.</li>
+<li>Put A over B against a window. Match both pairs of crosses. If only one pair lines up, check the angle and compare the vertical sides. Tape lightly.</li>
+<li>Measure between the two outer edges. Compare this width with the sum of your measured widths. A shorter span suggests overlap, a longer span suggests a gap.</li>
+</ol>
+<p><strong>Class exercise.</strong> Slide A 2 mm to the right. Can you explain why both squares still measure 100 mm but the outside edges are now 198 mm apart?</p>
+<p>Screen preview is scaled. No files or measurements are collected by this exercise. <a href="https://github.com/Mot699/pattern-join-test">Source and feedback</a> · AI-assisted teaching material.</p>
+</main>
+<script>
+for(const left of [true,false]){
+ const x=left?65:15, join=left?165:15, name=left?'A':'B';
+ const marks=[74,174].map(y=>`<g transform="translate(${join} ${y})"><circle r="4"/><path d="M-9 0H9M0 -9V9"/></g>`).join('');
+ const f=document.createElement('figure');
+ f.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 250" role="img" aria-label="Sheet ${name}, 100 millimetre test square">
+ <g fill="#152f30" font-family="Arial,sans-serif">
+ <text x="10" y="25" font-size="4" letter-spacing="1">PATTERN WORKSHOP   /   ${name}   /   TOP</text>
+ <text x="10" y="40" font-size="8" font-weight="bold">${left?'Left sheet':'Right sheet'}</text>
+ <text x="10" y="51" font-size="4">Print at 100% on A4 or US Letter. Keep both sheets upright.</text>
+ <text x="${x+50}" y="120" text-anchor="middle" font-size="17">${name}</text>
+ <text x="${x+50}" y="135" text-anchor="middle" font-size="5">100 mm × 100 mm</text>
+ <text x="${left?153:27}" y="65" text-anchor="${left?'end':'start'}" font-size="4">JOIN</text>
+ <text x="10" y="201" font-size="5">Width ______ mm     Height ______ mm</text>
+ <text x="10" y="214" font-size="4">${left?'Overlay the right edge of this square on the left edge of B.':'Hold behind A against a window. Match both pairs of crosses.'}</text>
+ <text x="10" y="225" font-size="4">Joined width ______ mm     Compare with width A + width B.</text>
+ </g>
+ <g fill="none" stroke="#111" stroke-width=".3">
+ <rect x="${x}" y="74" width="100" height="100"/>${marks}
+ <path d="M${x} 124h5M${x+95} 124h5"/>
+ </g></svg>`;
+ document.body.append(f);
+}
+</script>
+</html>
